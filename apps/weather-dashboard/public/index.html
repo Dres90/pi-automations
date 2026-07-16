@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Weather</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>Home Weather</h1>
+      <p class="subtitle">Sensor status from temperature.db</p>
+      <button type="button" id="refresh-status" class="btn">Refresh</button>
+    </header>
+
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">Current status</h2>
+      <p id="status-meta" class="meta"></p>
+      <div class="table-wrap">
+        <table id="status-table">
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th>Temp</th>
+              <th>Humidity</th>
+              <th>Pressure</th>
+              <th>Battery</th>
+              <th>Link</th>
+              <th>Last report</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <details id="old-status" class="old-status" hidden>
+        <summary id="old-status-summary">Older sensors</summary>
+        <div class="table-wrap">
+          <table id="old-status-table">
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Temp</th>
+                <th>Humidity</th>
+                <th>Pressure</th>
+                <th>Battery</th>
+                <th>Link</th>
+                <th>Last report</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+      <p id="status-error" class="error" hidden></p>
+    </section>
+
+    <section aria-labelledby="history-heading">
+      <h2 id="history-heading">History</h2>
+      <div class="controls">
+        <label>
+          Device
+          <select id="device-select"></select>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="include-old-devices" />
+          <span>Include sensors idle &gt; 1 month</span>
+        </label>
+        <div class="range-group" role="group" aria-label="Time range">
+          <button type="button" class="btn range-btn" data-range="24h">24h</button>
+          <button type="button" class="btn range-btn active" data-range="7d">7d</button>
+          <button type="button" class="btn range-btn" data-range="30d">30d</button>
+          <button type="button" class="btn range-btn" data-range="all">All</button>
+        </div>
+      </div>
+      <p id="history-meta" class="meta"></p>
+      <div class="charts">
+        <figure class="chart-panel" id="temp-panel" hidden>
+          <figcaption>Temperature (°C)</figcaption>
+          <div class="chart-wrap">
+            <canvas id="temp-chart"></canvas>
+          </div>
+        </figure>
+        <figure class="chart-panel" id="humidity-panel" hidden>
+          <figcaption>Humidity (%)</figcaption>
+          <div class="chart-wrap">
+            <canvas id="humidity-chart"></canvas>
+          </div>
+        </figure>
+        <figure class="chart-panel" id="pressure-panel" hidden>
+          <figcaption>Pressure (hPa)</figcaption>
+          <div class="chart-wrap">
+            <canvas id="pressure-chart"></canvas>
+          </div>
+        </figure>
+      </div>
+      <p id="history-empty" class="meta" hidden>No chart data for this sensor and range.</p>
+      <p id="history-error" class="error" hidden></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
