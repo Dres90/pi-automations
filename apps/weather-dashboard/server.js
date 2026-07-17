@@ -13,6 +13,7 @@ const RANGES = {
   '24h': { ms: 24 * 60 * 60 * 1000, bucket: '5min' },
   '7d': { ms: 7 * 24 * 60 * 60 * 1000, bucket: '1h' },
   '30d': { ms: 30 * 24 * 60 * 60 * 1000, bucket: '6h' },
+  '1y': { ms: 365 * 24 * 60 * 60 * 1000, bucket: '1d' },
   all: { ms: null, bucket: '1d' },
 };
 
